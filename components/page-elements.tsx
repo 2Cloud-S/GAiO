@@ -17,8 +17,8 @@ export function PageHero({ eyebrow, title, copy, action = true }: { eyebrow: str
         <h1 className="display headline">{title}</h1>
         <p className="lede">{copy}</p>
         {action && (
-          <Link className="button button-signal" href="/assessment">
-            Start your GEO assessment <ArrowRight size={16} />
+          <Link className="btn btn-neutral button button-signal" href="/assessment">
+            Try the assessment demo <ArrowRight size={16} />
           </Link>
         )}
       </div>
@@ -35,12 +35,12 @@ export function CTA() {
             <Globe className="cta-globe-visual" />
           </div>
           <div className="cta-copy">
-            <p className="eyebrow">The next useful question</p>
-            <h2 className="display section-title">What should AI search understand about you first?</h2>
-            <p className="lede">Start with a focused assessment. We will turn your current site, priorities, and proof into a practical GEO starting point.</p>
+            <p className="eyebrow">A clear place to start</p>
+            <h2 className="display section-title">Explore the questions behind a GEO roadmap.</h2>
+            <p className="lede">Preview the three questions we use to understand your website, audience, and AI search goals. This demo does not submit or save the information you enter.</p>
             <div className="hero-actions">
-              <Link className="button button-signal" href="/assessment">Start the assessment <ArrowRight size={16} /></Link>
-              <Link className="button button-ghost" href="/book">Book a strategy call</Link>
+              <Link className="btn btn-neutral button button-signal" href="/assessment">Try the assessment demo <ArrowRight size={16} /></Link>
+              <Link className="btn btn-ghost button button-ghost" href="/book">Book a strategy call</Link>
             </div>
             <p className="cta-contact">
               Or email{" "}

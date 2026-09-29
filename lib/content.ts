@@ -114,8 +114,8 @@ export const resourcesMegaItems: MegaNavItem[] = [
   },
   {
     href: "/assessment",
-    title: "Free assessment",
-    description: "Run a short readiness demo to surface practical GEO starting signals.",
+    title: "Assessment demo",
+    description: "Preview the three questions we use to frame a focused GEO roadmap.",
     icon: "wrench",
   },
 ];

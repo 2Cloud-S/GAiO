@@ -16,10 +16,10 @@ export const siteAlternateNames = [
 ] as const;
 
 export const siteTagline =
-  "A practical GEO partner for organisations that want their expertise to be understood, evidenced, and discoverable in generative search.";
+  "GAiO helps businesses improve how AI search understands and cites their expertise across ChatGPT, Google AI Overviews, Perplexity, and more.";
 
 export const siteDescription =
-  "GAiO Engine (Generative AI Optimization) is a Generative Engine Optimization (GEO) agency that helps businesses become clearer, more credible, and more discoverable across generative search and Google's AI-powered results.";
+  "GAiO Engine helps businesses improve how AI search describes and cites their expertise. We audit customer questions across ChatGPT, Google AI Overviews, Perplexity, and other answer engines, then strengthen the website content and evidence behind the answers.";
 
 /** Public company inboxes — not team personal addresses. */
 export const siteEmails = {

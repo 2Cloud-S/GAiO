@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { LayoutFrame, CTA } from "@/components/page-elements";
 import { BlogPostCard } from "@/components/blog-post-card";
@@ -10,8 +10,9 @@ import { GeoEraBillboard } from "@/components/geo-era-billboard";
 import { GeoAiChatDemo } from "@/components/geo-ai-chat-demo";
 import { HeroGeoMap } from "@/components/hero-geo-map";
 import { HeroMosaicBg } from "@/components/hero-mosaic-bg";
-import { CountUp, EngineCloud, HeroFloatIcon, Highlighter, KineticText, LineShadowText, MorphStatement, PixelProof } from "@/components/visuals";
+import { CountUp, EngineCloud, HeroFloatIcon, Highlighter, KineticText, LineShadowText, PixelProof } from "@/components/visuals";
 import { GeoMethodBento } from "@/components/geo-method-bento";
+import { ProductDemoWindow } from "@/components/product-demo-window";
 import { blogHref, blogListingHref, faqs, methodSteps, proofs, services, team, testimonials } from "@/lib/content";
 import { getLatestInsightPosts } from "@/sanity/lib/posts";
 
@@ -26,15 +27,16 @@ export default async function HomePage() {
       <HeroMosaicBg />
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow">Generative Engine Optimization</p>
+          <p className="eyebrow">AI search visibility for your business</p>
           <h1 className="display headline">
             <span className="headline-line">Be the <LineShadowText>answer</LineShadowText></span>
             <span className="headline-line">AI finds.<HeroFloatIcon /></span>
           </h1>
-          <p className="lede">We help your business become clearer, more credible, and more discoverable across generative search and Google’s AI-powered results.</p>
-          <MorphStatement />
+          <p className="lede">We help AI tools understand and cite your business across ChatGPT, Google AI Overviews, Perplexity, and more. We audit your customers’ questions, then strengthen the content and sources behind the answers.</p>
           <div className="hero-actions">
-            <Link className="button button-ghost" href="/assessment">Run a GEO assessment</Link>
+            <Link className="btn btn-neutral button button-signal" href="/assessment">Try the assessment demo <ArrowRight size={16} /></Link>
+            <Link className="btn btn-ghost button button-ghost" href="#how-it-works">See how it works</Link>
+            <p className="hero-action-note">A three-step preview · Nothing you enter is submitted</p>
           </div>
         </div>
         <div className="hero-geo-slot" aria-hidden="true">
@@ -54,10 +56,10 @@ export default async function HomePage() {
       <div className="wrap">
         <div className="split-head">
           <div>
-            <p className="eyebrow">Engine landscape</p>
-            <h2 className="display section-title">One category. Many answer surfaces.</h2>
+            <p className="eyebrow">Where your customers search</p>
+            <h2 className="display section-title">Be understood across AI search.</h2>
           </div>
-          <p className="lede">We organise the work around the systems your audience actually uses, while keeping the message and evidence consistent across every surface.</p>
+          <p className="lede">People ask AI tools for recommendations and explanations. We help your business appear accurately in those answers, with credible sources behind the claims.</p>
         </div>
         <EngineCloud />
       </div>
@@ -69,12 +71,20 @@ export default async function HomePage() {
       </div>
     </section>
 
-    <section className="section section-muted"><div className="wrap"><div className="section-intro"><p className="eyebrow">Our GEO operating system</p><h2 className="display section-title">A five-stage path from ambiguity to evidence.</h2></div><GeoMethodBento steps={methodSteps} /><div className="print-signal"><span className="print-bars"><i /><i /><i /><i /></span> Publish → parse → validate</div></div></section>
+    <section id="how-it-works" className="section section-muted section-how-it-works"><div className="wrap"><div className="section-intro how-it-works-intro"><p className="eyebrow">How we work</p><h2 className="display section-title">A clear process for better AI visibility.</h2><p className="lede">We find where your business is missing from AI answers, strengthen the information behind it, and track what changes.</p></div><GeoMethodBento steps={methodSteps} /><div className="print-signal"><span className="print-bars"><i /><i /><i /><i /></span> Audit → improve → monitor</div></div></section>
     <KineticText text="Make your expertise machine-readable" />
 
-    <section className="section"><div className="wrap"><div className="split-head"><div><p className="eyebrow">What we optimise</p><h2 className="display section-title">The parts of your presence that make a useful answer possible.</h2></div><p className="lede">No generic “AI SEO” package. We create a focused roadmap around your priority topics, claims, sources, and customer decisions.</p></div><div className="service-grid">{services.map((service) => <article className="service-card" key={service.number}><span className="service-number">{service.number}</span><div className="orbit-map" aria-hidden="true" /><h3>{service.title}</h3><p>{service.copy}</p><div className="tag-row">{service.tags.map((tag) => <span className="tag" key={tag}>{tag}</span>)}</div></article>)}</div></div></section>
+    <section className="section section-product-demo">
+      <div className="product-demo-section__backdrop" aria-hidden="true" />
+      <div className="wrap">
+        <p className="eyebrow product-demo-section__eyebrow">Illustrative product preview</p>
+        <h2 className="display section-title product-demo-section__title">Turn AI answers into clear next steps.</h2>
+        <p className="lede product-demo-section__lede">Example screens and metrics show how visibility, citations, and content priorities can fit into one workspace.</p>
+        <ProductDemoWindow />
+      </div>
+    </section>
 
-    <section className="section section-dark"><div className="wrap"><div className="proof-intro"><div><p className="eyebrow">Proof of presence</p><h2 className="display section-title">Show the reasoning. Not a vanity dashboard.</h2></div><p className="lede">The work stays grounded in source coverage, priority questions, implementation progress, and the way your expertise is represented.</p></div><div className="proof-layout"><PixelProof /><div className="proof-side"><div className="metric-card"><span className="sample-label">Method, not a client metric</span><CountUp value={5} suffix=" stages" /><p>Discovery, architecture, <Highlighter action="highlight" color="#e1e1e1" animationDuration={650} iterations={1} multiline={false} padding={1} isView>authority</Highlighter>, validation, and monitoring—one practical operating system.</p></div><div className="sample-card"><span className="sample-label">Evidence discipline</span><p>Every proof surface is designed to distinguish approved evidence from illustrative sample content.</p></div></div></div></div></section>
+    <section className="section section-dark"><div className="wrap"><div className="proof-intro"><div><p className="eyebrow">How we show progress</p><h2 className="display section-title">See the evidence behind each recommendation.</h2></div><p className="lede">Review the priority questions, sources, content changes, and signals of progress behind the work.</p></div><div className="proof-layout"><PixelProof /><div className="proof-side"><div className="metric-card"><span className="sample-label">Method, not a client metric</span><CountUp value={5} suffix=" stages" /><p>Discovery, architecture, <Highlighter action="highlight" color="#e1e1e1" animationDuration={650} iterations={1} multiline={false} padding={1} isView>authority</Highlighter>, validation, and monitoring—one practical operating system.</p></div><div className="sample-card"><span className="sample-label">Evidence discipline</span><p>Every proof surface is designed to distinguish approved evidence from illustrative sample content.</p></div></div></div></div></section>
 
     <section className="section section-dark">
       <div className="wrap">

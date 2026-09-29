@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion, AnimatePresence } from "motion/react";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 
 type MethodStep = {
   index: string;
@@ -13,6 +13,12 @@ type GeoMethodBentoProps = {
   steps: MethodStep[];
 };
 
+const discoveryResults = [
+  { title: "How to optimize for AI search", source: "example.com", cited: true },
+  { title: "Best practices for GEO", source: "industry-blog.com", cited: true },
+  { title: "Understanding AI citations", source: "research-hub.io", cited: false },
+];
+
 /* ─────────────────────────────────────────────────────────────────────────────
    Discovery Card - Interactive AI Search Results Flow
    ───────────────────────────────────────────────────────────────────────────── */
@@ -21,19 +27,13 @@ function DiscoveryMockup() {
   const [activeResult, setActiveResult] = useState(0);
   const reduceMotion = useReducedMotion();
 
-  const results = [
-    { title: "How to optimize for AI search", source: "gaioengine.com", cited: true },
-    { title: "Best practices for GEO", source: "industry-blog.com", cited: true },
-    { title: "Understanding AI citations", source: "research-hub.io", cited: false },
-  ];
-
   useEffect(() => {
     if (reduceMotion) return;
     const interval = setInterval(() => {
-      setActiveResult((prev) => (prev + 1) % results.length);
+      setActiveResult((prev) => (prev + 1) % discoveryResults.length);
     }, 2500);
     return () => clearInterval(interval);
-  }, [reduceMotion, results.length]);
+  }, [reduceMotion]);
 
   return (
     <div className="mockup-discovery-v2">
@@ -51,7 +51,7 @@ function DiscoveryMockup() {
       
       {/* Results list with active indicator */}
       <div className="discovery-results">
-        {results.map((result, i) => (
+        {discoveryResults.map((result, i) => (
           <motion.div
             key={result.title}
             className={`discovery-result ${i === activeResult ? "discovery-result--active" : ""}`}
@@ -229,7 +229,7 @@ function ValidationMockup() {
           <span>AI Overview</span>
         </div>
         <p className="validation-preview__text">
-          According to experts at <span className="validation-preview__cite">gaioengine.com</span>, effective GEO requires...
+          According to experts at <span className="validation-preview__cite">example.com</span>, effective GEO requires...
         </p>
       </div>
     </div>
@@ -339,6 +339,8 @@ function BentoCard({
 
   return (
     <motion.article
+      id={`method-step-${step.index}`}
+      aria-labelledby={`method-title-${step.index}`}
       className={`bento-card bento-card--${variant} ${className}`}
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -346,10 +348,10 @@ function BentoCard({
       transition={{ duration: reduceMotion ? 0 : 0.5, ease: "easeOut" }}
       whileHover={reduceMotion ? {} : { y: -4 }}
     >
-      <div className="bento-card__mockup">{mockup}</div>
+      <div className="bento-card__mockup" aria-hidden="true">{mockup}</div>
       <div className="bento-card__content">
         <span className="bento-card__index">{step.index}</span>
-        <h3 className="bento-card__title">{step.title}</h3>
+        <h3 className="bento-card__title" id={`method-title-${step.index}`}>{step.title}</h3>
         <p className="bento-card__detail">{step.detail}</p>
       </div>
     </motion.article>
@@ -362,6 +364,8 @@ function BentoHeroCard({ step }: { step: MethodStep }) {
 
   return (
     <motion.article
+      id={`method-step-${step.index}`}
+      aria-labelledby={`method-title-${step.index}`}
       className="bento-card bento-card--hero bento-card--dark"
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -369,12 +373,12 @@ function BentoHeroCard({ step }: { step: MethodStep }) {
       transition={{ duration: reduceMotion ? 0 : 0.6, ease: "easeOut" }}
       whileHover={reduceMotion ? {} : { y: -4 }}
     >
-      <div className="bento-card__mockup">
+      <div className="bento-card__mockup" aria-hidden="true">
         <DiscoveryMockup />
       </div>
       <div className="bento-card__content">
         <span className="bento-card__index">{step.index}</span>
-        <h3 className="bento-card__title">{step.title}</h3>
+        <h3 className="bento-card__title" id={`method-title-${step.index}`}>{step.title}</h3>
         <p className="bento-card__detail">{step.detail}</p>
       </div>
     </motion.article>
@@ -389,13 +393,24 @@ export function GeoMethodBento({ steps }: GeoMethodBentoProps) {
   const [discovery, architecture, authority, validation, monitoring] = steps;
 
   return (
-    <div className="geo-bento">
+    <>
+      <nav className="method-step-nav" aria-label="Explore the five stages">
+        {steps.map((step) => (
+          <a className="method-step-nav__link" href={`#method-step-${step.index}`} key={step.index}>
+            <span className="method-step-nav__index" aria-hidden="true">{step.index}</span>
+            <span>{step.title}</span>
+          </a>
+        ))}
+      </nav>
+      <p className="method-example-note">Illustrative workflow previews—not live client results.</p>
+      <div className="geo-bento">
       <BentoHeroCard step={discovery} />
       <BentoCard step={architecture} mockup={<ArchitectureMockup />} variant="light" />
       <BentoCard step={authority} mockup={<AuthorityMockup />} variant="light" />
       <BentoCard step={validation} mockup={<ValidationMockup />} variant="dark" />
       <BentoCard step={monitoring} mockup={<MonitoringMockup />} variant="accent" />
-    </div>
+      </div>
+    </>
   );
 }
 

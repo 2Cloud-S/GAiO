@@ -44,7 +44,7 @@ import {
   solutionsMegaItems,
   type MegaNavItem,
 } from "@/lib/content";
-import { siteEmails, siteName } from "@/lib/site";
+import { siteEmails, siteName, siteTagline } from "@/lib/site";
 
 const megaIcons: Record<MegaNavItem["icon"], LucideIcon> = {
   map: Map,
@@ -368,8 +368,8 @@ export function SiteHeader() {
           </Link>
         </nav>
 
-        <Link className="button button-signal header-cta" href="/book">
-          Book a strategy call <ArrowUpRight size={16} />
+        <Link className="btn btn-neutral button button-signal header-cta" href="/assessment">
+          Try the assessment demo <ArrowUpRight size={16} />
         </Link>
       </div>
 
@@ -470,8 +470,8 @@ export function SiteHeader() {
             <Link className="nav-mobile-top-link" href="/pricing" onClick={closeAll}>
               Pricing
             </Link>
-            <Link className="button button-signal nav-mobile-book" href="/book" onClick={closeAll}>
-              Book a strategy call <ArrowUpRight size={16} />
+            <Link className="btn btn-neutral button button-signal nav-mobile-book" href="/assessment" onClick={closeAll}>
+              Try the assessment demo <ArrowUpRight size={16} />
             </Link>
           </motion.nav>
         ) : null}
@@ -486,10 +486,7 @@ export function SiteFooter() {
       <div className="wrap footer-grid">
         <div>
           <Brand />
-          <p className="footer-blurb">
-            A practical GEO partner for organisations that want their expertise to be understood,
-            evidenced, and discoverable in generative search.
-          </p>
+          <p className="footer-blurb">{siteTagline}</p>
           <SocialsCard />
         </div>
         <nav className="footer-links" aria-label="Explore">
