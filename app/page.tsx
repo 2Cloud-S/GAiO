@@ -71,7 +71,7 @@ export default async function HomePage() {
       </div>
     </section>
 
-    <section id="how-it-works" className="section section-muted section-how-it-works"><div className="wrap"><div className="section-intro how-it-works-intro"><p className="eyebrow">How we work</p><h2 className="display section-title">A clear process for better AI visibility.</h2><p className="lede">We find where your business is missing from AI answers, strengthen the information behind it, and track what changes.</p></div><GeoMethodBento steps={methodSteps} /><div className="print-signal"><span className="print-bars"><i /><i /><i /><i /></span> Audit → improve → monitor</div></div></section>
+    <section id="how-it-works" className="section section-muted"><div className="wrap"><div className="section-intro how-it-works-intro"><p className="eyebrow">How we work</p><h2 className="display section-title">A clear process for better AI visibility.</h2><p className="lede">We find where your business is missing from AI answers, strengthen the information behind it, and track what changes.</p></div><GeoMethodBento steps={methodSteps} /><div className="print-signal"><span className="print-bars"><i /><i /><i /><i /></span> Audit → improve → monitor</div></div></section>
     <KineticText text="Make your expertise machine-readable" />
 
     <section className="section section-product-demo">

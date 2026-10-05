@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
@@ -6,7 +7,21 @@ import { Globe } from "@/components/ui/globe";
 import { siteEmails } from "@/lib/site";
 
 export function LayoutFrame({ children }: { children: ReactNode }) {
-  return <div className="site-shell"><SiteHeader /><main className="site-main">{children}</main><SiteFooter /></div>;
+  return (
+    <div className="site-shell">
+      <SiteHeader />
+      <main className="site-main">{children}</main>
+      <SiteFooter />
+      <div className="footer-landscape">
+        <Image
+          src="/images/swat-valley-footer.png"
+          alt="Illustrated panorama of the Swat Valley, with the river, mountain slopes, pine trees, and a distant town"
+          fill
+          sizes="100vw"
+        />
+      </div>
+    </div>
+  );
 }
 
 export function PageHero({ eyebrow, title, copy, action = true }: { eyebrow: string; title: string; copy: string; action?: boolean }) {
