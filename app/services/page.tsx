@@ -1,7 +1,13 @@
 import { LayoutFrame, PageHero, CTA } from "@/components/page-elements";
 import { services } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "GEO Services" };
+export const metadata = buildPageMetadata({
+  title: "GEO Services",
+  description:
+    "GEO services from GAiO Engine: foundation, answer-ready content, authority signals, and monitoring to help AI search understand and cite your business.",
+  path: "/services",
+});
 
 const serviceAnchors: Record<string, string> = {
   "GEO foundation": "geo-foundation",

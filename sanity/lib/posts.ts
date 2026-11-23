@@ -15,6 +15,9 @@ import type { PublicComment } from "@/lib/comments";
 
 export type InsightComment = PublicComment;
 
+/** Byline used when a post has no author set; treated as "published by the organization". */
+export const defaultPostAuthor = "Signal / Proof";
+
 /** Seconds — keeps /blog and homepage Insights fresh after Studio publishes. */
 const SANITY_REVALIDATE_SECONDS = 60;
 
@@ -61,7 +64,7 @@ function sampleToInsight(article: Article, index: number): InsightPost {
     title: article.title,
     slug: article.slug,
     excerpt: article.excerpt,
-    author: "Signal / Proof",
+    author: defaultPostAuthor,
     category: article.category,
     readTime: article.readTime,
     publishedAt: null,
@@ -83,7 +86,7 @@ function mapSanityPost(doc: SanityPostDoc): InsightPost | null {
     title: doc.title,
     slug: doc.slug,
     excerpt: doc.excerpt ?? "",
-    author: doc.author ?? "Signal / Proof",
+    author: doc.author ?? defaultPostAuthor,
     category: doc.category ?? "Insight",
     readTime: doc.readTime ?? "5 min read",
     publishedAt: doc.publishedAt ?? null,

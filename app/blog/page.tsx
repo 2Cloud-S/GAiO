@@ -1,9 +1,15 @@
 import { LayoutFrame, PageHero } from "@/components/page-elements";
 import { BlogPostCard } from "@/components/blog-post-card";
-import { blogHref } from "@/lib/content";
+import { blogHref, blogListingHref } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/seo";
 import { getInsightPosts } from "@/sanity/lib/posts";
 
-export const metadata = { title: "Blog" };
+export const metadata = buildPageMetadata({
+  title: "Blog",
+  description:
+    "Editorial insights on generative engine optimization, citation-ready content, and measuring your presence in ChatGPT, Google AI Overviews, and Perplexity.",
+  path: blogListingHref,
+});
 
 /** Refresh listing after Studio publishes (also set on Sanity fetches). */
 export const revalidate = 60;

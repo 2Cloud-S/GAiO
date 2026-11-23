@@ -750,7 +750,7 @@ function DashboardFrame({ title, subtitle, reducedMotion, actions, children }: {
     <main className="demo-dashboard">
       <header className="demo-dashboard__header">
         <div className="demo-dashboard__heading">
-          <motion.h1 className="demo-dashboard__title" initial={reducedMotion ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.32, ease: TOUR_EASE }}>{title}</motion.h1>
+          <motion.div className="demo-dashboard__title" initial={reducedMotion ? false : { opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.32, ease: TOUR_EASE }}>{title}</motion.div>
           <motion.p className="demo-dashboard__subtitle" initial={reducedMotion ? false : { opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reducedMotion ? 0 : 0.32, delay: reducedMotion ? 0 : 0.05, ease: TOUR_EASE }}>{subtitle}</motion.p>
         </div>
         {actions && <div className="demo-dashboard__actions">{actions}</div>}

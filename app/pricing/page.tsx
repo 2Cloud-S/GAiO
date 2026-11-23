@@ -2,8 +2,14 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { LayoutFrame, PageHero, CTA } from "@/components/page-elements";
 import { ComingSoonPanel } from "@/components/coming-soon";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Pricing" };
+export const metadata = buildPageMetadata({
+  title: "Pricing",
+  description:
+    "GAiO Engine is packaging GEO engagements into clear pricing. Until then, try the assessment demo or book a strategy call to scope your AI search goals.",
+  path: "/pricing",
+});
 
 export default function PricingPage() {
   return (

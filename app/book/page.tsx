@@ -1,8 +1,14 @@
 import { LayoutFrame, PageHero } from "@/components/page-elements";
 import { CalEmbed } from "@/components/cal-embed";
+import { buildPageMetadata } from "@/lib/seo";
 import { siteEmails } from "@/lib/site";
 
-export const metadata = { title: "Book a Strategy Call" };
+export const metadata = buildPageMetadata({
+  title: "Book a Strategy Call",
+  description:
+    "Book a strategy call with GAiO Engine to review your visibility in ChatGPT, Google AI Overviews, and Perplexity and agree a practical next step.",
+  path: "/book",
+});
 
 export default function BookPage() {
   return (

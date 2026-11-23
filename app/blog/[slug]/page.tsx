@@ -1,10 +1,15 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LayoutFrame } from "@/components/page-elements";
 import { PostBody } from "@/components/post-body";
 import { PostComments } from "@/components/post-comments";
 import { PostReaction } from "@/components/post-reaction";
 import { PostViews } from "@/components/post-views";
+import { blogHref } from "@/lib/content";
+import { buildBlogPostingJsonLd, serializeJsonLd } from "@/lib/json-ld";
+import { buildPageMetadata, getBodySummary, truncateDescription } from "@/lib/seo";
 import {
+  defaultPostAuthor,
   getCommentsForPost,
   getInsightBySlug,
   getInsightSlugs,
@@ -19,13 +24,21 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getInsightBySlug(slug);
-  return {
-    title: post ? post.title : "Post not found",
-    description: post?.excerpt,
-  };
+  if (!post) return { title: "Post not found", robots: { index: false, follow: false } };
+
+  return buildPageMetadata({
+    title: post.title,
+    description: post.excerpt || getBodySummary(post.body),
+    path: blogHref(post.slug),
+    image: post.imageUrl ? { url: post.imageUrl, alt: post.title } : null,
+    type: "article",
+    publishedTime: post.publishedAt,
+    modifiedTime: post.updatedAt ?? post.publishedAt,
+    authors: post.author === defaultPostAuthor ? undefined : [post.author],
+  });
 }
 
 export default async function BlogDetailPage({ params }: Props) {
@@ -46,8 +59,22 @@ export default async function BlogDetailPage({ params }: Props) {
       ? "Sample insight"
       : null;
 
+  const jsonLd = buildBlogPostingJsonLd({
+    title: post.title,
+    description: truncateDescription(post.excerpt || getBodySummary(post.body)),
+    path: blogHref(post.slug),
+    imageUrl: post.imageUrl,
+    publishedAt: post.publishedAt,
+    modifiedAt: post.updatedAt,
+    authorName: post.author === defaultPostAuthor ? null : post.author,
+  });
+
   return (
     <LayoutFrame>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
       <article>
         <header className="page-hero">
           <div className="wrap section-intro">

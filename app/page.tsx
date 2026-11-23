@@ -14,7 +14,10 @@ import { CountUp, EngineCloud, HeroFloatIcon, Highlighter, KineticText, LineShad
 import { GeoMethodBento } from "@/components/geo-method-bento";
 import { ProductDemoWindow } from "@/components/product-demo-window";
 import { blogHref, blogListingHref, faqs, methodSteps, proofs, services, team, testimonials } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/seo";
 import { getLatestInsightPosts } from "@/sanity/lib/posts";
+
+export const metadata = buildPageMetadata({ path: "/" });
 
 /** Refresh homepage Insights after Studio publishes. */
 export const revalidate = 60;

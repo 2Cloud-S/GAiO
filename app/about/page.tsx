@@ -1,8 +1,14 @@
 import { LayoutFrame, PageHero, CTA } from "@/components/page-elements";
 import { TeamCard } from "@/components/team-card";
 import { team } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "About" };
+export const metadata = buildPageMetadata({
+  title: "About",
+  description:
+    "Meet the GAiO Engine team: specialists in generative search, answer-engine strategy, and the technical foundations that make your expertise easy to cite.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

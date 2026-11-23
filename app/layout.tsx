@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { StyledComponentsRegistry } from "@/components/styled-components-registry";
-import { buildSiteJsonLd } from "@/lib/json-ld";
+import { buildSiteJsonLd, serializeJsonLd } from "@/lib/json-ld";
+import { defaultOgImage, defaultOgTitle } from "@/lib/seo";
 import { siteName, siteTagline, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -29,8 +30,19 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`,
   },
   description: siteTagline,
-  alternates: {
-    canonical: "./",
+  openGraph: {
+    type: "website",
+    siteName,
+    locale: "en_US",
+    title: defaultOgTitle,
+    description: siteTagline,
+    images: [defaultOgImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultOgTitle,
+    description: siteTagline,
+    images: [defaultOgImage.url],
   },
   icons: {
     icon: [
@@ -56,9 +68,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className={inter.className}>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-          }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
         />
         <StyledComponentsRegistry>{children}</StyledComponentsRegistry>
         <Analytics />

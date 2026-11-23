@@ -1,8 +1,14 @@
 import { LayoutFrame, PageHero, CTA } from "@/components/page-elements";
 import { MethodFlow } from "@/components/visuals";
 import { methodSteps } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "GEO Methodology" };
+export const metadata = buildPageMetadata({
+  title: "GEO Methodology",
+  description:
+    "Our five-stage GEO method — discovery, architecture, authority, validation, and monitoring — makes AI search visibility a clear, repeatable program.",
+  path: "/methodology",
+});
 
 export default function MethodologyPage() {
   return (

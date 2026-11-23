@@ -3,8 +3,14 @@ import { AuraFeaturedBadge } from "@/components/aura-featured-badge";
 import { LayoutFrame, PageHero, CTA } from "@/components/page-elements";
 import { CountUp, Highlighter, PixelProof } from "@/components/visuals";
 import { proofs } from "@/lib/content";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Proof and Reporting" };
+export const metadata = buildPageMetadata({
+  title: "Proof and Reporting",
+  description:
+    "See how GAiO Engine shows progress in AI search: observed Google AI Overview citations, source coverage, and honest reporting without inflated guarantees.",
+  path: "/proof",
+});
 
 export default function ProofPage() {
   return (

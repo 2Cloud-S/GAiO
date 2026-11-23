@@ -202,7 +202,8 @@ const components: PortableTextComponents = {
     statsRow: ({ value }) => <StatsRowBlock value={value as StatsRowValue} />,
   },
   block: {
-    h1: ({ children }) => <h1 className="prose-h1">{children}</h1>,
+    // The post title is the page's only <h1>; body H1s are demoted to <h2> but keep their styling.
+    h1: ({ children }) => <h2 className="prose-h1">{children}</h2>,
     h2: ({ children }) => <h2 className="section-title prose-h2">{children}</h2>,
     h3: ({ children }) => <h3 className="prose-h3">{children}</h3>,
     h4: ({ children }) => <h4 className="prose-h4">{children}</h4>,

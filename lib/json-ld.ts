@@ -1,4 +1,4 @@
-import { team } from "@/lib/content";
+import { blogListingHref, team } from "@/lib/content";
 import {
   absoluteUrl,
   siteAlternateNames,
@@ -131,4 +131,65 @@ export function buildSiteJsonLd() {
       },
     ],
   };
+}
+
+/** Serializes JSON-LD for an inline script tag, escaping `<` so content cannot close the tag. */
+export const serializeJsonLd = (data: unknown): string =>
+  JSON.stringify(data).replace(/</g, "\\u003c")
+
+type BlogPostingInput = {
+  title: string
+  description?: string
+  path: string
+  imageUrl?: string | null
+  publishedAt?: string | null
+  modifiedAt?: string | null
+  /** Named author; omit to credit the organization. */
+  authorName?: string | null
+}
+
+/** BlogPosting + BreadcrumbList graph for a single blog post page. */
+export const buildBlogPostingJsonLd = ({
+  title,
+  description,
+  path,
+  imageUrl,
+  publishedAt,
+  modifiedAt,
+  authorName,
+}: BlogPostingInput) => {
+  const postUrl = absoluteUrl(path)
+  const organizationId = `${siteUrl}/#organization`
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${postUrl}#article`,
+        headline: title,
+        ...(description ? { description } : {}),
+        url: postUrl,
+        mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
+        inLanguage: "en",
+        ...(imageUrl ? { image: [imageUrl] } : {}),
+        ...(publishedAt ? { datePublished: publishedAt } : {}),
+        ...((modifiedAt ?? publishedAt) ? { dateModified: modifiedAt ?? publishedAt } : {}),
+        author: authorName
+          ? { "@type": "Person", name: authorName }
+          : { "@id": organizationId },
+        publisher: { "@id": organizationId },
+        isPartOf: { "@id": `${siteUrl}/#website` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${postUrl}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: siteName, item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "Blog", item: absoluteUrl(blogListingHref) },
+          { "@type": "ListItem", position: 3, name: title, item: postUrl },
+        ],
+      },
+    ],
+  }
 }
