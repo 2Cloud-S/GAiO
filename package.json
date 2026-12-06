@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit"
@@ -22,11 +22,11 @@
     "cobe": "^0.6.5",
     "lucide-react": "1.27.0",
     "motion": "12.43.0",
-    "next": "^15.1.0",
+    "next": "16.2.12",
     "next-sanity": "^13.2.3",
     "radix-ui": "^1.6.7",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
     "react-icons": "^5.7.0",
     "rough-notation": "^0.5.1",
     "sanity": "^6.8.0",
