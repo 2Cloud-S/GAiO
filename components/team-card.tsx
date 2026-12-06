@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Mail } from "lucide-react";
+import { Mail, Copy, Check } from "lucide-react";
 import styled from "styled-components";
+import { useState } from "react";
 
 export type TeamCardSocial = {
   label: string;
@@ -76,19 +77,63 @@ export function TeamCard({
   imageSrc,
   imagePosition = "center top",
 }: TeamCardProps) {
+  const [showEmailTooltip, setShowEmailTooltip] = useState(false)
+  const [copied, setCopied] = useState(false)
+
   const mailHref = email ? mailtoHref(email) : undefined;
   const contactTarget = mailHref ?? contactHref;
   const isMailto = Boolean(mailHref);
   const isExternal =
     contactTarget.startsWith("mailto:") || contactTarget.startsWith("http");
 
+  const handleCopyEmail = async (e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    if (email) {
+      try {
+        await navigator.clipboard.writeText(email)
+        setCopied(true)
+        setTimeout(() => setCopied(false), 2000)
+      } catch (err) {
+        console.error("Failed to copy email:", err)
+      }
+    }
+  }
+
+  const handleMailClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // Show tooltip after a brief delay to give mailto: a chance to work
+    setTimeout(() => {
+      setShowEmailTooltip(true)
+      setTimeout(() => setShowEmailTooltip(false), 5000)
+    }, 500)
+  }
+
   return (
     <StyledWrapper $tone={avatarTone} $imagePosition={imagePosition}>
       <article className="card" aria-label={`${name}, ${role}`}>
         {isMailto ? (
-          <a className="mail" href={mailHref} aria-label={`Email ${name}`}>
-            <Mail size={20} strokeWidth={2.25} aria-hidden="true" />
-          </a>
+          <div className="mail-container">
+            <a 
+              className="mail" 
+              href={mailHref} 
+              aria-label={`Email ${name}`}
+              onClick={handleMailClick}
+            >
+              <Mail size={20} strokeWidth={2.25} aria-hidden="true" />
+            </a>
+            {showEmailTooltip && (
+              <div className="email-tooltip">
+                <span className="email-text">{email}</span>
+                <button 
+                  className="copy-button" 
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                >
+                  {copied ? <Check size={14} /> : <Copy size={14} />}
+                </button>
+              </div>
+            )}
+          </div>
         ) : isExternal ? (
           <a className="mail" href={contactTarget} aria-label={`Contact ${name}`} rel="noopener noreferrer">
             <Mail size={20} strokeWidth={2.25} aria-hidden="true" />
@@ -132,19 +177,39 @@ export function TeamCard({
                 </a>
               ))}
             </div>
-            {isMailto ? (
-              <a className="contact" href={mailHref}>
-                Contact Me
-              </a>
-            ) : isExternal ? (
-              <a className="contact" href={contactTarget} rel="noopener noreferrer">
-                Contact Me
-              </a>
-            ) : (
-              <Link className="contact" href={contactTarget}>
-                Contact Me
-              </Link>
-            )}
+            <div className="contact-section">
+              {isMailto ? (
+                <>
+                  <a 
+                    className="contact" 
+                    href={mailHref}
+                    onClick={handleMailClick}
+                    title={`Email: ${email}`}
+                  >
+                    Contact Me
+                  </a>
+                  <div className="email-fallback">
+                    <span className="email-address">{email}</span>
+                    <button 
+                      className="copy-email-btn" 
+                      onClick={handleCopyEmail}
+                      aria-label="Copy email address"
+                      title="Copy email address"
+                    >
+                      {copied ? <Check size={12} /> : <Copy size={12} />}
+                    </button>
+                  </div>
+                </>
+              ) : isExternal ? (
+                <a className="contact" href={contactTarget} rel="noopener noreferrer">
+                  Contact Me
+                </a>
+              ) : (
+                <Link className="contact" href={contactTarget}>
+                  Contact Me
+                </Link>
+              )}
+            </div>
           </div>
         </div>
       </article>
@@ -173,11 +238,15 @@ const StyledWrapper = styled.div<{
     transition: all 0.5s ease-in-out;
   }
 
-  .card .mail {
+  .card .mail-container {
     position: absolute;
     right: 1.15rem;
     top: 1.1rem;
     z-index: 10;
+    pointer-events: auto;
+  }
+
+  .card .mail {
     display: grid;
     place-items: center;
     width: 2.5rem;
@@ -210,6 +279,64 @@ const StyledWrapper = styled.div<{
   .card .mail:hover svg,
   .card .mail:focus-visible svg {
     stroke: var(--color-paper);
+  }
+
+  .card .email-tooltip {
+    position: absolute;
+    top: 3.5rem;
+    right: 0;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    padding: 0.5rem 0.75rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px color-mix(in oklch, var(--color-ink) 40%, transparent);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    z-index: 20;
+    animation: slideDown 0.3s ease;
+    pointer-events: auto;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .card .email-tooltip .email-text {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+
+  .card .email-tooltip .copy-button {
+    display: grid;
+    place-items: center;
+    background: color-mix(in oklch, var(--color-paper) 15%, transparent);
+    border: none;
+    border-radius: 6px;
+    padding: 0.35rem;
+    cursor: pointer;
+    color: var(--color-paper);
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .card .email-tooltip .copy-button:hover {
+    background: color-mix(in oklch, var(--color-paper) 25%, transparent);
+  }
+
+  .card .email-tooltip .copy-button svg {
+    stroke: var(--color-paper);
+    stroke-width: 2px;
   }
 
   /* Rest: full-bleed portrait behind a short name/role footer */
@@ -350,10 +477,17 @@ const StyledWrapper = styled.div<{
     right: 1.15rem;
     z-index: 3;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
     gap: 0.75rem;
     pointer-events: auto;
+  }
+
+  .card .bottom .bottom-bottom .contact-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.35rem;
   }
 
   .card .bottom .bottom-bottom .social-links-container {
@@ -409,6 +543,50 @@ const StyledWrapper = styled.div<{
   .card .bottom .bottom-bottom .contact:focus-visible {
     background: var(--color-signal-deep);
     color: var(--color-paper);
+  }
+
+  .card .bottom .bottom-bottom .email-fallback {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.65rem;
+    color: color-mix(in oklch, var(--color-paper) 70%, transparent);
+    font-family: var(--font-mono);
+    letter-spacing: -0.01em;
+  }
+
+  .card .bottom .bottom-bottom .email-address {
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .card .bottom .bottom-bottom .copy-email-btn {
+    display: grid;
+    place-items: center;
+    background: color-mix(in oklch, var(--color-paper) 10%, transparent);
+    border: none;
+    border-radius: 4px;
+    padding: 0.25rem;
+    cursor: pointer;
+    color: var(--color-paper);
+    transition: background 0.2s ease, transform 0.1s ease;
+    flex-shrink: 0;
+  }
+
+  .card .bottom .bottom-bottom .copy-email-btn:hover {
+    background: color-mix(in oklch, var(--color-paper) 20%, transparent);
+    transform: scale(1.1);
+  }
+
+  .card .bottom .bottom-bottom .copy-email-btn:active {
+    transform: scale(0.95);
+  }
+
+  .card .bottom .bottom-bottom .copy-email-btn svg {
+    stroke: var(--color-paper);
+    stroke-width: 2.5px;
   }
 
   /* Desktop fine pointer: expand panel + reveal bio on hover / keyboard focus */
