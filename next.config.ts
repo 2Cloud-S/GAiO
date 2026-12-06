@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   compiler: {
     styledComponents: true,
   },
+  experimental: {
+    // Disable Turbopack for production builds to fix font loading issue
+    turbo: undefined,
+  },
   images: {
     remotePatterns: [
       {
