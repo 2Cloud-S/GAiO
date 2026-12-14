@@ -903,9 +903,10 @@ function AnalyticsView({ reducedMotion }: { reducedMotion: boolean }) {
    Floating Video Button
    ───────────────────────────────────────────────────────────────────────────── */
 
-function FloatingVideoButton({ onClick, entered }: { onClick: () => void; entered: boolean }) {
+function FloatingVideoButton({ onClick, entered, buttonRef }: { onClick: () => void; entered: boolean; buttonRef: React.Ref<HTMLButtonElement> }) {
   return (
     <motion.button
+      ref={buttonRef}
       type="button"
       className="demo-video-float"
       onClick={onClick}
@@ -941,12 +942,17 @@ export function ProductDemoWindow() {
   const [isPageVisible, setIsPageVisible] = useState(true)
   const [windowHasEntered, setWindowHasEntered] = useState(false)
   const windowRef = useRef<HTMLDivElement | null>(null)
-  const autoStartedRef = useRef(false)
+  const triggerRef = useRef<HTMLButtonElement | null>(null)
   const reduceMotion = useReducedMotion()
 
   const openVideo = useCallback(() => {
-    autoStartedRef.current = true
     setIsVideoModalOpen(true)
+  }, [])
+
+  const closeVideo = useCallback(() => {
+    setIsVideoModalOpen(false)
+    // Return focus to the control that opened the dialog (the "Watch demo" play button).
+    triggerRef.current?.focus()
   }, [])
 
   useEffect(() => {
@@ -962,20 +968,20 @@ export function ProductDemoWindow() {
       const fallbackTimer = window.setTimeout(() => {
         setWindowHasEntered(true)
         setIsWindowInView(true)
-        openVideo()
       }, 0)
       return () => window.clearTimeout(fallbackTimer)
     }
+    // Track visibility to enable the "Watch demo" button and the ambient tour.
+    // The walkthrough dialog opens only on explicit user intent — never automatically.
     const observer = new IntersectionObserver(([entry]) => {
       const isInView = entry.isIntersecting && entry.intersectionRatio >= 0.35
       setIsWindowInView(isInView)
       if (!isInView) return
       setWindowHasEntered(true)
-      if (!autoStartedRef.current) openVideo()
     }, { threshold: 0.35 })
     observer.observe(node)
     return () => observer.disconnect()
-  }, [openVideo])
+  }, [])
 
   useEffect(() => {
     if (reduceMotion || !windowHasEntered || !isWindowInView || isHovered || hasFocus || !isPageVisible || isVideoModalOpen) return
@@ -1056,9 +1062,9 @@ export function ProductDemoWindow() {
             </motion.div>
           </AnimatePresence>
         </div>
-        <FloatingVideoButton onClick={openVideo} entered={windowHasEntered} />
+        <FloatingVideoButton onClick={openVideo} entered={windowHasEntered} buttonRef={triggerRef} />
       </WindowChrome>
-      <VideoModal isOpen={isVideoModalOpen} onClose={() => setIsVideoModalOpen(false)} reducedMotion={Boolean(reduceMotion)} />
+      <VideoModal isOpen={isVideoModalOpen} onClose={closeVideo} reducedMotion={Boolean(reduceMotion)} />
     </motion.div>
   )
 }

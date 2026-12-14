@@ -13,7 +13,7 @@ import { HeroMosaicBg } from "@/components/hero-mosaic-bg";
 import { CountUp, EngineCloud, HeroFloatIcon, Highlighter, KineticText, LineShadowText, PixelProof } from "@/components/visuals";
 import { GeoMethodBento } from "@/components/geo-method-bento";
 import { ProductDemoWindow } from "@/components/product-demo-window";
-import { blogHref, blogListingHref, faqs, methodSteps, proofs, services, team, testimonials } from "@/lib/content";
+import { blogHref, blogListingHref, exampleEngagements, faqs, methodSteps, proofs, team } from "@/lib/content";
 import { buildPageMetadata } from "@/lib/seo";
 import { getLatestInsightPosts } from "@/sanity/lib/posts";
 
@@ -35,7 +35,7 @@ export default async function HomePage() {
             <span className="headline-line">Be the <LineShadowText>answer</LineShadowText></span>
             <span className="headline-line">AI finds.<HeroFloatIcon /></span>
           </h1>
-          <p className="lede">We help AI tools understand and cite your business across ChatGPT, Google AI Overviews, Perplexity, and more. We audit your customers’ questions, then strengthen the content and sources behind the answers.</p>
+          <p className="lede">We find where AI answers miss your business and improve the pages those answers cite—across ChatGPT, Google AI Overviews, Perplexity, and more.</p>
           <div className="hero-actions">
             <Link className="btn btn-neutral button button-signal" href="/assessment">Try the assessment demo <ArrowRight size={16} /></Link>
             <Link className="btn btn-ghost button button-ghost" href="#how-it-works">See how it works</Link>
@@ -94,6 +94,7 @@ export default async function HomePage() {
         <div className="section-intro">
           <p className="eyebrow">AI-result gallery</p>
           <h2 className="display section-title">How a useful query can lead to a defensible source.</h2>
+          <p className="gallery-caveat">Screenshots from Google Search. AI&nbsp;Overviews vary by query, region, and time—each is one observed instance, not a promise of permanent visibility.</p>
         </div>
         <AiOverviewProofList variant="featured" />
       </div>
@@ -117,13 +118,13 @@ export default async function HomePage() {
       </div>
     </section>
 
-    <section className="section"><div className="velocity-tape" aria-hidden="true"><span>CLARITY · CONTEXT · CORROBORATION · CLARITY · CONTEXT · CORROBORATION · </span></div><div className="wrap" style={{ paddingTop: "var(--space-12)" }}><div className="section-intro"><p className="eyebrow">Client perspective</p><h2 className="display section-title">Practical progress, clearly explained.</h2></div><div className="testimonial-grid">{testimonials.map((testimonial) => <article className="testimonial" key={testimonial.name}><blockquote>“{testimonial.quote}”</blockquote><footer><strong>{testimonial.name}</strong><br />{testimonial.role}</footer></article>)}</div></div></section>
+    <section className="section"><div className="velocity-tape" aria-hidden="true"><span>CLARITY · CONTEXT · CORROBORATION · CLARITY · CONTEXT · CORROBORATION · </span></div><div className="wrap" style={{ paddingTop: "var(--space-12)" }}><div className="section-intro"><p className="eyebrow">Example engagements</p><h2 className="display section-title">How the work takes shape, step by step.</h2><p className="lede">Illustrative engagement shapes—not named clients. Each shows a problem, the action we take, and what you receive.</p></div><div className="testimonial-grid engagement-grid">{exampleEngagements.map((engagement) => <article className="engagement-card" key={engagement.sector}><span className="engagement-card__sector">{engagement.sector}</span><dl className="engagement-card__list"><div><dt>Problem</dt><dd>{engagement.problem}</dd></div><div><dt>Action</dt><dd>{engagement.action}</dd></div><div><dt>Deliverable</dt><dd>{engagement.deliverable}</dd></div></dl></article>)}</div></div></section>
 
     <section className="section section-muted"><div className="wrap"><div className="split-head"><div><p className="eyebrow">The people behind the method</p><h2 className="display section-title">Senior specialists. One shared standard of proof.</h2></div><Link className="button button-ghost" href="/about">Meet the team <ArrowRight size={16} /></Link></div><div className="team-grid">{team.map((person) => <TeamCard key={person.name} name={person.name} role={person.role} about={person.about} initials={person.initials} avatarTone={person.avatarTone} email={person.email} imageSrc={person.imageSrc} imagePosition={person.imagePosition} />)}</div></div></section>
 
     <section className="section"><div className="wrap"><div className="split-head"><div><p className="eyebrow">Insights</p><h2 className="display section-title">Original thinking for the new search surface.</h2></div><Link className="button button-ghost" href={blogListingHref}>See all insights <ArrowRight size={16} /></Link></div><div className="blog-card-grid">{latestInsights.map((post) => <BlogPostCard key={post._id} title={post.title} subtitle={post.author || post.category} href={blogHref(post.slug)} image={post.imageUrl} likes={post.likes} comments={post.comments} views={post.views} />)}</div></div></section>
 
-    <section className="section"><div className="wrap"><div className="split-head"><div><p className="eyebrow">Questions, answered</p><h2 className="display section-title">GEO should be clear before it becomes complex.</h2></div></div><div className="faq-list">{faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
+    <section className="section"><div className="wrap"><div className="split-head"><div><p className="eyebrow">Questions, answered</p><h2 className="display section-title">Common questions about GEO.</h2></div></div><div className="faq-list">{faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
     <CTA />
   </LayoutFrame>;
 }

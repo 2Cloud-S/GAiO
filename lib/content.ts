@@ -236,21 +236,36 @@ export const proofs: SampleProof[] = [
   },
 ];
 
-export const testimonials = [
+/**
+ * Illustrative engagement shapes — problem, action, and deliverable.
+ * Deliberately anonymised: names, titles, and quotations are reserved for
+ * approved testimonials so nothing here reads as a real endorsement.
+ */
+export type ExampleEngagement = {
+  sector: string;
+  problem: string;
+  action: string;
+  deliverable: string;
+};
+
+export const exampleEngagements: ExampleEngagement[] = [
   {
-    quote: "Sample scenario: the work gave our team a sharper way to connect content decisions to the questions people now ask AI tools.",
-    name: "Avery Chen",
-    role: "VP Marketing, sample client",
+    sector: "B2B analytics platform",
+    problem: "Rarely surfaced when buyers asked AI tools for mid-market analytics options.",
+    action: "Rebuilt methodology and comparison pages so each claim carried citeable evidence.",
+    deliverable: "A staged roadmap linking content decisions to a tracked set of AI queries.",
   },
   {
-    quote: "Sample scenario: instead of a vague AI-search brief, we left with a staged roadmap that our content and product teams could both use.",
-    name: "Jordan Patel",
-    role: "Growth Lead, sample client",
+    sector: "Workplace wellbeing provider",
+    problem: "A broad, unfocused brief with no clear way to measure AI-search presence.",
+    action: "Defined priority questions, source patterns, and an evidence inventory to strengthen.",
+    deliverable: "A shared plan content and product teams could both execute against.",
   },
   {
-    quote: "Sample scenario: the entity and evidence work helped us see where our expertise was clear—and where it needed better proof.",
-    name: "Morgan Lee",
-    role: "Founder, sample client",
+    sector: "Professional services firm",
+    problem: "Genuine expertise was hard for systems to attribute and corroborate.",
+    action: "Clarified entities, credentials, and the proof behind the firm's core claims.",
+    deliverable: "A map of where expertise was clear—and where it needed better evidence.",
   },
 ];
 

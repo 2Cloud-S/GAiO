@@ -117,8 +117,6 @@ export function AiOverviewProof({
         </div>
         <figcaption className="ai-overview-proof-caption">
           Screenshot from Google Search
-          <br />
-          AI&nbsp;Overviews vary by query, region, and time.
         </figcaption>
       </figure>
     </motion.article>

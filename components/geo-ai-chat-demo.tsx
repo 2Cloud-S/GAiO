@@ -880,7 +880,7 @@ export function GeoAiChatDemo() {
       ? `Selecting ${scene.name}…`
       : phase === "typing" || phase === "to-input" || phase === "to-send"
         ? "Composing search…"
-        : "Ask across Claude, ChatGPT, Perplexity…";
+        : "A looping example across Claude, ChatGPT, Perplexity…";
 
   return (
     <section
@@ -1060,7 +1060,7 @@ export function GeoAiChatDemo() {
                       {phase === "typing" ? <span className={styles.caretBlink} /> : null}
                     </p>
                   ) : (
-                    <p className={styles.composerPlaceholder}>Ask across answer engines…</p>
+                    <p className={styles.composerPlaceholder}>Example: “{scene.prompt}” — press Run</p>
                   )}
                 </div>
 
@@ -1128,7 +1128,8 @@ export function GeoAiChatDemo() {
                     ref={sendRef}
                     type="button"
                     className={styles.sendBtn}
-                    aria-label="Send"
+                    aria-label="Run example"
+                    title="Run example"
                     onClick={() => {
                       manualModeRef.current = true;
                       pausedRef.current = true;

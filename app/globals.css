@@ -798,9 +798,13 @@ button { cursor: pointer; }
 }
 .service-card[id],
 .method-grid > [id],
-#engine-landscape {
+#engine-landscape,
+#how-it-works {
   scroll-margin-top: 6rem;
 }
+/* Sticky pill header + gap — keep the section label clear of the header when
+   "See how it works" jumps here, especially on small screens. */
+#how-it-works { scroll-margin-top: 7rem; }
 
 /* Zip-open corner at section end - dark plane peels into the muted field below */
 .section-zip-end {
@@ -936,6 +940,21 @@ button { cursor: pointer; }
 .button-signal::after { content: ""; position: absolute; inset: -5px; border: 1px solid var(--color-signal); border-radius: inherit; animation: pulse-ring 2.4s var(--ease-out) infinite; }
 .button-ghost { background: transparent; color: var(--color-ink); }
 .section-dark .button-ghost { color: var(--color-paper); border-color: var(--color-paper); }
+/* CTA panel renders on a dark (ink) field — the ghost button needs a light,
+   high-contrast treatment so "Book a strategy call" is legible (>= 4.5:1). */
+.cta-panel .button-ghost {
+  color: var(--color-paper);
+  border-color: color-mix(in oklch, var(--color-paper) 72%, transparent);
+}
+.cta-panel .button-ghost:hover {
+  background: color-mix(in oklch, var(--color-paper) 12%, transparent);
+  border-color: var(--color-paper);
+  color: var(--color-paper);
+}
+.cta-panel .button-ghost:focus-visible {
+  outline: 3px solid var(--color-paper);
+  outline-offset: 2px;
+}
 .hero .button-ghost {
   color: var(--color-paper);
   border-color: color-mix(in oklch, var(--color-paper) 72%, transparent);
@@ -1172,6 +1191,16 @@ button { cursor: pointer; }
   color: var(--color-graphite);
   font-size: var(--text-xs);
   line-height: var(--leading-snug);
+}
+/* Shared citation caveat — stated once above the gallery rather than repeated
+   under every screenshot (section renders on a dark field). */
+.gallery-caveat {
+  margin: var(--space-4) 0 0;
+  max-width: 54ch;
+  color: var(--color-paper-soft);
+  font-size: var(--text-sm);
+  line-height: var(--leading-lede);
+  letter-spacing: var(--tracking-lede);
 }
 .geo-bento {
   display: grid;
@@ -1808,13 +1837,21 @@ button { cursor: pointer; }
 }
 
 @media (max-width: 40rem) {
+  /* Wrap the five steps into content-sized cells instead of a cramped,
+     overflowing single row. 1px gaps over a rule-colored field keep the
+     separators clean in both axes. */
   .method-step-nav {
-    grid-template-columns: repeat(5, minmax(7.4rem, 1fr));
-    overflow-x: auto;
-    overscroll-behavior-inline: contain;
-    scrollbar-width: thin;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    overflow: hidden;
+    background: var(--color-rule);
   }
-  .method-step-nav__link { min-height: 3.5rem; }
+  .method-step-nav__link {
+    min-height: 3.5rem;
+    background: color-mix(in oklch, var(--color-paper) 92%, var(--color-ink));
+  }
+  .method-step-nav__link:hover { background: var(--color-paper); }
+  .method-step-nav__link + .method-step-nav__link { border-left: none; }
   .geo-bento { grid-template-columns: 1fr; gap: var(--space-4); }
   .geo-bento > * { grid-column: 1 !important; }
   .bento-card { min-height: 20rem; padding: var(--space-4); }
@@ -2537,6 +2574,14 @@ button { cursor: pointer; }
 .testimonial { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; min-height: 16rem; border: var(--rule); border-radius: var(--radius-lg); padding: var(--space-6); background: var(--color-paper); }
 .testimonial blockquote { margin: 0; font-size: var(--text-lg); line-height: var(--leading-snug); letter-spacing: var(--tracking-lede); }
 .testimonial footer { margin-top: var(--space-8); color: var(--color-muted); font-size: var(--text-sm); line-height: var(--leading-lede); letter-spacing: var(--tracking-body); }
+
+/* Example engagements — problem / action / deliverable, no named endorsements. */
+.engagement-card { display: flex; flex-direction: column; gap: var(--space-5); min-height: 16rem; border: var(--rule); border-radius: var(--radius-lg); padding: var(--space-6); background: var(--color-paper); }
+.engagement-card__sector { align-self: flex-start; font: 700 var(--text-xs)/1 var(--font-mono); letter-spacing: var(--tracking-meta); text-transform: uppercase; color: var(--color-graphite); padding: var(--space-2) var(--space-3); border: 1px solid var(--color-rule); border-radius: 999px; }
+.engagement-card__list { display: flex; flex-direction: column; gap: var(--space-4); margin: 0; }
+.engagement-card__list > div { display: grid; gap: var(--space-1); }
+.engagement-card__list dt { font: 700 var(--text-xs)/1 var(--font-mono); letter-spacing: var(--tracking-meta); text-transform: uppercase; color: var(--color-grid-accent); }
+.engagement-card__list dd { margin: 0; font-size: var(--text-sm); line-height: var(--leading-lede); letter-spacing: var(--tracking-body); color: var(--color-ink); }
 
 .card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); align-items: stretch; }
 .blog-card-grid {
@@ -4164,18 +4209,19 @@ button { cursor: pointer; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: color-mix(in oklch, var(--color-ink) 10%, transparent);
-  border: none;
+  background: color-mix(in oklch, var(--color-ink) 35%, transparent);
+  border: 1px solid color-mix(in oklch, var(--color-paper) 22%, transparent);
   border-radius: 50%;
-  font-size: 0.875rem;
-  color: var(--color-graphite);
+  font-size: 1rem;
+  color: var(--color-paper);
   cursor: pointer;
   z-index: 10;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.18s ease;
 }
 
 .demo-video-modal__close:hover {
-  background: color-mix(in oklch, var(--color-ink) 15%, transparent);
+  background: color-mix(in oklch, var(--color-ink) 60%, transparent);
+  transform: scale(1.06);
 }
 
 .demo-video-modal__content {
